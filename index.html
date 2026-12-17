@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJR Engineering Solutions | Engenharia Civil, Gestão de Obras &amp; Plataforma Operacional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#060B14',
+            navy: '#0B1424',
+            slateCard: '#0F1B2E',
+            gold: {
+              400: '#E2C068',
+              500: '#CFA349',
+              600: '#B58932'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #060B14;
+      color: #E2E8F0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .hero-bg-fallback {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(30, 58, 138, 0.35), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(207, 163, 73, 0.16), transparent 50%),
+        linear-gradient(180deg, #050911 0%, #0A1324 55%, #060B14 100%);
+    }
+    .glass-panel {
+      background: rgba(11, 20, 36, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3DC9B 0%, #CFA349 55%, #A97A28 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    input[type="range"] {
+      accent-color: #CFA349;
+    }
+    @keyframes cinemaDrift {
+      0%   { transform: scale(1.00) translate3d(0%, 0%, 0); }
+      50%  { transform: scale(1.015) translate3d(-0.3%, -0.2%, 0); }
+      100% { transform: scale(1.00) translate3d(0%, 0%, 0); }
+    }
+    .cinema-camera {
+      animation: cinemaDrift 30s ease-in-out infinite;
+      will-change: transform;
+    }
+    .logo-bg-fade {
+      -webkit-mask-image: radial-gradient(ellipse at 38% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 92%);
+      mask-image: radial-gradient(ellipse at 38% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 92%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cinema-camera { animation: none; transform: scale(1.02); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-400">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden max-w-sm rounded-xl border border-gold-500/40 bg-navy/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-md transition-all">
+    <div class="flex items-center gap-2.5">
+      <span class="h-2 w-2 rounded-full bg-gold-400"></span>
+      <span id="toastMsg">Ação concluída.</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC INSTITUTIONAL WEBSITE                                  -->
+  <!-- ===================================================================== -->
+  <div id="publicSiteView">
+
+    <!-- STICKY SINGLE-LINE HEADER -->
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-obsidian/45 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <a href="#inicio" class="flex min-w-0 items-center gap-2.5">
+          <!-- Slot pronto para a logo oficial PNG sem borda tracejada ou marca falsa -->
+          <img id="ajrLogoSlot" src="data:image/png;base64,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" alt="Logo Oficial AJR Engineering Solutions" class="h-9 w-auto shrink-0 object-contain drop-shadow-[0_0_8px_rgba(207,163,73,0.35)] sm:h-10" />
+          <div class="min-w-0 leading-tight">
+            <span class="block truncate text-sm font-bold tracking-[0.14em] text-white sm:text-base">AJR ENGINEERING</span>
+            <span class="block truncate text-[10px] font-medium tracking-[0.22em] text-gold-400">SOLUTIONS</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+          <a href="#sobre" class="transition hover:text-gold-400">Sobre</a>
+          <a href="#servicos" class="transition hover:text-gold-400">Serviços</a>
+          <a href="#pilares" class="transition hover:text-gold-400">Pilares</a>
+          <a href="#institucional" class="transition hover:text-gold-400">Institucional</a>
+          <a href="#contato" class="transition hover:text-gold-400">Contato</a>
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <a href="#plataforma-em-homologacao" class="inline-flex items-center gap-2 rounded-lg bg-gold-500 px-3.5 py-2 text-xs font-semibold text-obsidian shadow-lg shadow-gold-500/15 transition hover:bg-gold-400 sm:px-4 sm:text-sm">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span class="hidden sm:inline">Acessar Plataforma</span>
+            <span class="sm:hidden">Entrar</span>
+          </a>
+          <button id="btnMobileMenu" type="button" aria-label="Abrir menu" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-gold-400/50 md:hidden">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileMenuDrawer" class="hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 backdrop-blur-xl md:hidden">
+        <nav class="flex flex-col gap-3 text-sm font-medium text-slate-200">
+          <a href="#sobre" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Sobre</a>
+          <a href="#servicos" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Serviços</a>
+          <a href="#pilares" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Pilares Técnicos</a>
+          <a href="#institucional" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Institucional</a>
+          <a href="#contato" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SECTION: CINEMATIC FULL-BLEED REAL PONTE ESTAIADA -->
+    <section id="inicio" class="hero-bg-fallback relative flex h-[100svh] min-h-[600px] w-full flex-col justify-end overflow-hidden">
+      <!-- Real Night Photograph with slow cinematic drone/camera drift -->
+      <img
+        id="heroBridgeImg"
+        src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg"
+        alt="Ponte Estaiada Octávio Frias de Oliveira iluminada à noite"
+        referrerpolicy="no-referrer"
+        class="cinema-camera pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-78 brightness-[0.72] contrast-[1.18] saturate-[0.88]"
+      />
+      <!-- Realistic Night Filming Light Layer (subtle cable shimmer & flowing traffic light trails) -->
+      <canvas id="bridgeLightCanvas" class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
+
+      <!-- Faded Architectural Brand Watermark in Upper-Left Background Plane -->
+      <div class="logo-bg-fade pointer-events-none absolute left-4 top-20 z-[5] flex select-none items-center gap-4 opacity-50 sm:left-10 sm:top-24 sm:opacity-60">
+        <img src="data:image/png;base64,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" alt="" aria-hidden="true" class="h-28 w-auto object-contain brightness-110 drop-shadow-[0_0_18px_rgba(207,163,73,0.45)] sm:h-40 md:h-48" />
+        <div class="hidden sm:block">
+          <div class="text-2xl font-extrabold tracking-[0.28em] text-white/75 md:text-3xl">AJR</div>
+          <div class="mt-1 text-[10px] font-medium tracking-[0.34em] text-slate-300/70">ENGINEERING SOLUTIONS</div>
+        </div>
+      </div>
+
+      <!-- Sleek Black-Obsidian Cinema Framing (keeps the Ponte Estaiada highlighted without washing out) -->
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_28%,rgba(6,11,20,0.72)_100%)]"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-obsidian/90 via-obsidian/45 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-obsidian via-obsidian/65 to-transparent"></div>
+
+      <!-- Bottom-Left Minimalist Signature & Discreet Scroll Cue -->
+      <div class="relative z-10 mx-auto flex w-full max-w-7xl items-end justify-between gap-4 px-5 pb-9 sm:px-8 sm:pb-12">
+        <div class="max-w-md border-l-2 border-gold-400/90 pl-4">
+          <p class="text-base font-semibold tracking-wide text-white drop-shadow sm:text-xl">
+            Eng. Civil Gilson Alves Júnior
+          </p>
+          <p class="mt-1 text-xs font-medium uppercase tracking-[0.24em] text-gold-400 drop-shadow sm:text-sm">
+            CREA-ES 057107/D
+          </p>
+        </div>
+
+        <a href="#sobre" aria-label="Explorar o site" class="group flex flex-col items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-slate-300/80 transition hover:text-gold-400">
+          <span class="hidden sm:inline">Explorar</span>
+          <span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/40 backdrop-blur-md transition group-hover:border-gold-400/60">
+            <svg class="h-4 w-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SOBRE / POSICIONAMENTO EXECUTIVO & METODOLOGIA -->
+    <section id="sobre" class="border-t border-white/5 bg-obsidian py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Executive Opening Below the Fold -->
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">AJR Engineering Solutions</p>
+          <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+            Engenharia civil com <span class="gold-gradient-text">rigor de campo</span> e controle de contrato.
+          </h1>
+          <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+            Gestão de obras públicas e privadas, auditoria de medições, controle tecnológico e assessoria técnica em infraestrutura urbana com precisão documental do canteiro ao parecer executivo.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a href="#plataforma-em-homologacao" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-3 text-sm font-semibold text-obsidian shadow-xl shadow-gold-500/15 transition hover:bg-gold-400">
+              <span>Acessar Plataforma Operacional</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="https://wa.me/5527992241000?text=Ol%C3%A1%20Eng.%20Gilson%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20AJR%20Engineering%20Solutions." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-slateCard/70 px-6 py-3 text-sm font-semibold text-white transition hover:border-gold-400/60 hover:text-gold-400">
+              <span>Falar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Ecossistema Normativo & Disciplinas de Atuação (Multi-disciplina, sem limitar a 4 condicionantes) -->
+        <div class="mt-12 rounded-2xl border border-white/10 bg-slateCard/50 p-5 sm:p-6">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400">Abrangência Técnica &amp; Normativa</p>
+              <h2 class="mt-1 text-base font-bold text-white sm:text-lg">Atuação integrada em múltiplas disciplinas de engenharia civil e contratos</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="normFilterBar">
+              <button type="button" data-norm-cat="all" class="norm-filter rounded-lg bg-gold-500 px-3 py-1.5 text-xs font-semibold text-obsidian">Todas (12)</button>
+              <button type="button" data-norm-cat="contratos" class="norm-filter rounded-lg border border-white/10 bg-obsidian/70 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-gold-400/50">Contratos</button>
+              <button type="button" data-norm-cat="infra" class="norm-filter rounded-lg border border-white/10 bg-obsidian/70 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-gold-400/50">Infra &amp; Geotecnia</button>
+              <button type="button" data-norm-cat="estruturas" class="norm-filter rounded-lg border border-white/10 bg-obsidian/70 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-gold-400/50">Estruturas &amp; Campo</button>
+            </div>
+          </div>
+
+          <div id="normGrid" class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            <div data-cat="contratos" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">Lei 14.133/2021</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Licitações, aditivos e reequilíbrio</div>
+            </div>
+            <div data-cat="contratos" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">Acórdão TCU 2622/2013</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">BDI, composições e auditoria</div>
+            </div>
+            <div data-cat="contratos" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">SINAPI, SICRO, DERs &amp; ORSE</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">IOPES, SETOP, SBC, TCPO e composições próprias</div>
+            </div>
+            <div data-cat="contratos" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">Boletins de Medição (BM-01 a BM-n)</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Série mensal, acumulada e Curva S</div>
+            </div>
+            <div data-cat="infra" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">Geotecnia &amp; Taludes</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Contenções, cortes e estabilidade</div>
+            </div>
+            <div data-cat="infra" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">DNIT &amp; Pavimentação</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Infraestrutura viária e urbana</div>
+            </div>
+            <div data-cat="infra" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">Drenagem &amp; Saneamento</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Redes pluviais, galerias e bacias</div>
+            </div>
+            <div data-cat="infra" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">Terraplenagem</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Compactação, CBR e movimentação</div>
+            </div>
+            <div data-cat="estruturas" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">ABNT NBR 12655</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Controle tecnológico de concreto</div>
+            </div>
+            <div data-cat="estruturas" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">NBR 6118 &amp; NBR 6122</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Estruturas de concreto e fundações</div>
+            </div>
+            <div data-cat="estruturas" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">RDO &amp; Fiscalização</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Gestão diária e rastreabilidade</div>
+            </div>
+            <div data-cat="estruturas" class="norm-item rounded-xl border border-white/10 bg-obsidian/70 px-3.5 py-3">
+              <div class="text-xs font-bold text-white">Laudos &amp; Perícias</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Vistoria cautelar e parecer técnico</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operational Cycle -->
+        <div class="mt-14 grid gap-10 border-t border-white/5 pt-14 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Sobre a Atuação</p>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Engenharia sem ruído, do canteiro ao parecer técnico.
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              A AJR Engineering Solutions une prática direta de obra com rastreabilidade documental. Cada decisão de campo, ensaio geotécnico e boletim de medição é estruturado em fonte primária para eliminar glosas, proteger prazos e sustentar auditorias.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+            <div class="rounded-2xl border border-white/10 bg-slateCard/70 p-5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/15 text-xs font-bold text-gold-400">01</span>
+              <h3 class="mt-3 font-semibold text-white">Diagnóstico e Planejamento</h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400">Leitura de editais, revisão de quantitativos, composição de BDI e cronograma físico-financeiro.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slateCard/70 p-5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/15 text-xs font-bold text-gold-400">02</span>
+              <h3 class="mt-3 font-semibold text-white">Execução e Fiscalização</h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400">RDO diário padronizado, rastreamento fotográfico, controle de concreto e compactação em campo.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slateCard/70 p-5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/15 text-xs font-bold text-gold-400">03</span>
+              <h3 class="mt-3 font-semibold text-white">Medição e Blindagem</h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400">Boletins de medição (BM-01 a BM-n) fechados ao centavo, memória de cálculo auditável e controle preventivo de aditivos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS DE ENGENHARIA -->
+    <section id="servicos" class="border-t border-white/5 bg-navy/40 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Frentes de Atuação</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+            Serviços construídos para decisão rápida em obra.
+          </h2>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <article class="rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/40">
+            <div class="flex items-center justify-between">
+              <span class="rounded-md bg-gold-500/15 px-2.5 py-1 text-xs font-semibold text-gold-400">01 &middot; Gestão</span>
+              <span class="text-xs text-slate-500">Contratos Públicos e Privados</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Gestão de Obras e Boletins de Medição</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Estruturação completa de boletins de medição sequenciais (BM-01, BM-02 até o encerramento da obra), reconciliação de quantitativos executados versus contratados, acompanhamento de Curva S e defesa técnica de aditivos de prazo e valor.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-400">
+              <li>&bull; Memória de cálculo rastreável por frente de serviço</li>
+              <li>&bull; Conciliação físico-financeira e controle de saldo contratual</li>
+              <li>&bull; Suporte técnico para prestações de contas e auditorias</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/40">
+            <div class="flex items-center justify-between">
+              <span class="rounded-md bg-gold-500/15 px-2.5 py-1 text-xs font-semibold text-gold-400">02 &middot; Campo</span>
+              <span class="text-xs text-slate-500">ABNT &amp; Qualidade</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Fiscalização e Controle Tecnológico</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Acompanhamento de canteiro com Relatório Diário de Obra (RDO), verificação de conformidade de materiais, rastreabilidade de lotes de concreto (NBR 12655) e relatórios fotográficos georreferenciados.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-400">
+              <li>&bull; Registro sistemático de clima, efetivo, equipamentos e interferências</li>
+              <li>&bull; Controle de ensaios de resistência, slump e compactação de solo</li>
+              <li>&bull; Pareceres de não conformidade e plano de ação corretiva</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/40">
+            <div class="flex items-center justify-between">
+              <span class="rounded-md bg-gold-500/15 px-2.5 py-1 text-xs font-semibold text-gold-400">03 &middot; Infraestrutura</span>
+              <span class="text-xs text-slate-500">Obras Civis &amp; Solo</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Infraestrutura Urbana e Geotecnia</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Apoio técnico especializado em terraplenagem, drenagem pluvial, pavimentação asfáltica e intertravada, contenções, fundações e diagnóstico de estabilidade de taludes em áreas urbanas e rodoviárias.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-400">
+              <li>&bull; Avaliação geotécnica de cortes, aterros e drenagem profunda</li>
+              <li>&bull; Compatibilização de projetos de infraestrutura no canteiro</li>
+              <li>&bull; Vistoria cautelar, laudos técnicos e recomendações executivas</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/40">
+            <div class="flex items-center justify-between">
+              <span class="rounded-md bg-gold-500/15 px-2.5 py-1 text-xs font-semibold text-gold-400">04 &middot; Licitações</span>
+              <span class="text-xs text-slate-500">Lei 14.133/2021</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold text-white">Orçamentação, BDI e Auditoria de Editais</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Revisão técnica de planilhas orçamentárias com base em SINAPI, SICRO, DERs estaduais, ORSE, IOPES, SETOP, SBC e composições próprias, com cálculo de BDI conforme o Acórdão TCU 2622/2013 e análise de riscos de inexequibilidade ou desequilíbrio econômico-financeiro.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-400">
+              <li>&bull; Validação de limites legais de acréscimo e supressão (Art. 125)</li>
+              <li>&bull; Impugnações técnicas, esclarecimentos e composições próprias</li>
+              <li>&bull; Relatórios executivos claros para tomada de decisão diretiva</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUATRO PILARES TÉCNICOS -->
+    <section id="pilares" class="border-t border-white/5 bg-obsidian py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Metodologia Aplicada</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+            Quatro pilares que blindam cada entrega.
+          </h2>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/10 bg-slateCard/60 p-6">
+            <div class="text-xs font-bold tracking-widest text-gold-400">PILAR 01</div>
+            <h3 class="mt-2 text-lg font-bold text-white">Fonte Primária</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Nenhum número entra em medição ou relatório sem lastro de campo, ensaio, nota fiscal ou croqui auditável. Rastreabilidade completa de ponta a ponta.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slateCard/60 p-6">
+            <div class="text-xs font-bold tracking-widest text-gold-400">PILAR 02</div>
+            <h3 class="mt-2 text-lg font-bold text-white">Ritmo de Prazo</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Monitoramento contínuo do caminho crítico e desvios entre avanço físico e financeiro para corrigir rota antes que o atraso vire passivo contratual.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slateCard/60 p-6">
+            <div class="text-xs font-bold tracking-widest text-gold-400">PILAR 03</div>
+            <h3 class="mt-2 text-lg font-bold text-white">Rigor Geotécnico</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Atenção técnica redobrada ao solo, drenagem e fundações — onde nascem os maiores riscos estruturais e estouros de custo em obras de infraestrutura.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slateCard/60 p-6">
+            <div class="text-xs font-bold tracking-widest text-gold-400">PILAR 04</div>
+            <h3 class="mt-2 text-lg font-bold text-white">Clareza Executiva</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Comunicação direta para gestores públicos, diretorias e fiscalizações: diagnósticos objetivos, métricas verificáveis e recomendações acionáveis.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTAS DE CAMPO (PUBLICAÇÕES AUTORAIS NO LINKEDIN) -->
+    <section id="notas" class="border-t border-white/5 bg-obsidian py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Notas de Campo &middot; LinkedIn</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+            Perguntas reais de obra, respondidas com critério técnico.
+          </h2>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7366390994654629888/" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-gold-500/15 px-2.5 py-1 font-semibold text-gold-400">01 &middot; Empolamento</span>
+                <span class="text-slate-500 group-hover:text-gold-400">LinkedIn &rarr;</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white group-hover:text-gold-400">
+                Como estimar o volume de solo para transporte depois da escavação?
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                Critérios práticos de corte, empolamento e dimensionamento de frota para evitar desvios em terraplenagem e medição.
+              </p>
+            </div>
+            <div class="mt-5 text-xs font-semibold text-gold-400">Ler publicação original no LinkedIn</div>
+          </a>
+
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7385351592549433344/" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-gold-500/15 px-2.5 py-1 font-semibold text-gold-400">02 &middot; Taludes</span>
+                <span class="text-slate-500 group-hover:text-gold-400">LinkedIn &rarr;</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white group-hover:text-gold-400">
+                Para onde vai a água antes de estabilizar um talude?
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                Drenagem superficial e profunda como ponto de partida geotécnico antes de qualquer intervenção de contenção.
+              </p>
+            </div>
+            <div class="mt-5 text-xs font-semibold text-gold-400">Ler publicação original no LinkedIn</div>
+          </a>
+
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7389240019019927552/" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-gold-500/15 px-2.5 py-1 font-semibold text-gold-400">03 &middot; CAPEX / OPEX</span>
+                <span class="text-slate-500 group-hover:text-gold-400">LinkedIn &rarr;</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white group-hover:text-gold-400">
+                Como comparar o custo de construir com o de manter?
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                Análise de ciclo de vida e tomada de decisão econômica para obras públicas e investimentos em infraestrutura.
+              </p>
+            </div>
+            <div class="mt-5 text-xs font-semibold text-gold-400">Ler publicação original no LinkedIn</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTITUCIONAL: QUEM SOMOS, MISSÃO, VISÃO, VALORES -->
+    <section id="institucional" class="border-t border-white/5 bg-navy/40 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Institucional</p>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Quem Somos, Missão, Visão e Valores.
+            </h2>
+          </div>
+          <div class="rounded-xl border border-gold-500/30 bg-obsidian/80 px-4 py-3 text-xs text-slate-300">
+            <div class="font-semibold text-white">Responsável Técnico</div>
+            <div class="mt-0.5 text-gold-400">Eng. Civil Gilson Alves Júnior &middot; CREA-ES 057107/D</div>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-white/10 bg-slateCard/80 p-6">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gold-400">Quem Somos</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Consultoria de engenharia civil liderada pelo Eng. Civil Gilson Alves Júnior (CREA-ES 057107/D), especializada em gestão de contratos, infraestrutura urbana, controle tecnológico e auditoria de obras.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slateCard/80 p-6">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gold-400">Missão</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Entregar engenharia precisa, rastreável e financeiramente sustentável, transformando rotinas complexas de obra e licitação em processos confiáveis e auditáveis.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slateCard/80 p-6">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gold-400">Visão</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Ser referência nacional em engenharia consultiva e gestão digital de contratos de infraestrutura, combinando domínio de campo com plataformas operacionais modulares.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slateCard/80 p-6">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gold-400">Valores</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-300">
+              <li>&bull; Rigor técnico e normativo</li>
+              <li>&bull; Ética e transparência contratual</li>
+              <li>&bull; Disciplina de prazo e custo</li>
+              <li>&bull; Responsabilidade geotécnica e legal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO DIRETO -->
+    <section id="contato" class="border-t border-white/5 bg-obsidian py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Contato Direto</p>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Vamos estruturar a sua próxima obra.
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-slate-400">
+              Atendimento direto para construtoras, órgãos públicos, gerenciadoras e investidores em todo o Brasil.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <a href="https://wa.me/5527992241000" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 rounded-xl border border-white/10 bg-slateCard/80 p-4 transition hover:border-gold-500/40">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-500/15 text-gold-400">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">WhatsApp Comercial</div>
+                  <div class="font-semibold text-white">+55 (27) 99224-1000</div>
+                </div>
+              </a>
+
+              <a href="mailto:alves.junior13@gmail.com" class="flex items-center gap-4 rounded-xl border border-white/10 bg-slateCard/80 p-4 transition hover:border-gold-500/40">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-500/15 text-gold-400">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">E-mail Técnico</div>
+                  <div class="font-semibold text-white">alves.junior13@gmail.com</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Technical Contact Form -->
+          <div class="rounded-2xl border border-white/10 bg-slateCard/75 p-6 sm:p-8 lg:col-span-7">
+            <h3 class="text-lg font-bold text-white">Solicitar Atendimento Técnico</h3>
+            <p class="mt-1 text-xs text-slate-400">Preencha os dados básicos para encaminhar o escopo diretamente pelo WhatsApp ou copiar o resumo.</p>
+            <form id="contactForm" class="mt-6 space-y-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="cNome" class="block text-xs font-medium text-slate-300">Nome / Empresa</label>
+                  <input id="cNome" type="text" required placeholder="Ex.: Construtora Horizonte" class="mt-1.5 w-full rounded-lg border border-white/10 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cEscopo" class="block text-xs font-medium text-slate-300">Frente de Demanda</label>
+                  <select id="cEscopo" class="mt-1.5 w-full rounded-lg border border-white/10 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-gold-400 focus:outline-none">
+                    <option value="Gestão de Obras e Boletins de Medição (BM)">Gestão de Obras e Boletins de Medição (BM)</option>
+                    <option value="Fiscalização e Controle Tecnológico">Fiscalização e Controle Tecnológico</option>
+                    <option value="Infraestrutura Urbana e Geotecnia">Infraestrutura Urbana e Geotecnia</option>
+                    <option value="Licitações, BDI e Lei 14.133/2021">Licitações, BDI e Lei 14.133/2021</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="cDetalhes" class="block text-xs font-medium text-slate-300">Resumo do Projeto ou Contrato</label>
+                <textarea id="cDetalhes" rows="3" placeholder="Cidade/UF, tipo de obra, prazo ou necessidade principal..." class="mt-1.5 w-full rounded-lg border border-white/10 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none"></textarea>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-gold-500 px-5 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-400">
+                  <span>Enviar via WhatsApp</span>
+                </button>
+                <button id="btnCopyBrief" type="button" class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-gold-400/50">
+                  <span>Copiar Resumo</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-obsidian py-8">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+        <div>&copy; 2026 AJR Engineering Solutions &middot; Eng. Civil Gilson Alves Júnior &middot; CREA-ES 057107/D</div>
+        <div class="flex items-center gap-4">
+          <a href="#inicio" class="hover:text-gold-400">Início</a>
+          <a href="#institucional" class="hover:text-gold-400">Institucional</a>
+          <a href="#plataforma-em-homologacao" class="font-medium text-gold-400 hover:underline">Área Logada</a>
+        </div>
+      </div>
+    <p id="plataforma-em-homologacao" class="mx-auto mt-5 max-w-5xl px-4 text-sm text-white/75">Plataforma Operacional em homologação. O acesso será disponibilizado quando a autenticação estiver validada.</p><p class="mx-auto mt-2 max-w-5xl px-4 text-xs text-white/70">Foto da Ponte Octávio Frias de Oliveira: <a class="underline" href="https://commons.wikimedia.org/wiki/File:Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg">Marcosleal / Wikimedia Commons</a>, <a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Enquadramento e tratamento visual na página.</p></footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- UTILITIES ----------
+      const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(v) || 0);
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Não foi possível copiar.'); }
+        document.body.removeChild(ta);
+      }
+
+      // ---------- BRIDGE LIGHT ANIMATION (CALIBRATED TO PONTE ESTAIADA X-PYLON) ----------
+      const canvas = document.getElementById('bridgeLightCanvas');
+      const heroSec = document.getElementById('inicio');
+      const ctx = canvas.getContext('2d');
+      let rafId = null;
+      let heroVisible = true;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Authentic architectural lighting on Ponte Estaiada stay cables (anchored LED wave, NO meteor shower) + subtle viaduct neon
+      const stayCables = [];
+      for (let i = 0; i < 12; i++) {
+        const t = i / 11;
+        // Left fan anchored to X-pylon mast down to deck
+        stayCables.push({
+          x1: 0.495 - t * 0.015, y1: 0.17 + t * 0.21,
+          x2: 0.14 + t * 0.31,   y2: 0.68 + Math.sin(t * Math.PI) * 0.025,
+          phase: t * 2.2
+        });
+        // Right fan anchored to X-pylon mast down to deck
+        stayCables.push({
+          x1: 0.535 + t * 0.015, y1: 0.17 + t * 0.21,
+          x2: 0.87 - t * 0.30,   y2: 0.685 + Math.sin(t * Math.PI) * 0.025,
+          phase: t * 2.2 + 0.6
+        });
+      }
+
+
+      function resizeCanvas() {
+        if (!canvas || !heroSec) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = heroSec.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawFrame(now) {
+        const rect = heroSec.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const sec = (now || performance.now()) * 0.001;
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.lineCap = 'round';
+
+        // 1. Anchored stay-cable architectural LED wave (cool architectural white / subtle ice-blue, full cable stays anchored)
+        for (let i = 0; i < stayCables.length; i++) {
+          const c = stayCables[i];
+          const sx = c.x1 * w, sy = c.y1 * h;
+          const ex = c.x2 * w, ey = c.y2 * h;
+
+          // Smooth travelling wave position along each anchored stay cable
+          const wave = (Math.sin(sec * 1.15 - c.phase) + 1) * 0.5;
+          const baseAlpha = 0.04 + 0.05 * wave;
+
+          const grad = ctx.createLinearGradient(sx, sy, ex, ey);
+          const peak = Math.max(0.12, Math.min(0.88, (sec * 0.16 + c.phase * 0.18) % 1));
+          grad.addColorStop(0, `rgba(186, 230, 253, ${baseAlpha})`);
+          grad.addColorStop(Math.max(0, peak - 0.18), `rgba(186, 230, 253, ${baseAlpha})`);
+          grad.addColorStop(peak, `rgba(224, 242, 254, ${0.26 + 0.10 * wave})`);
+          grad.addColorStop(Math.min(1, peak + 0.18), `rgba(186, 230, 253, ${baseAlpha})`);
+          grad.addColorStop(1, `rgba(186, 230, 253, ${baseAlpha * 0.6})`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+        }
+
+
+        ctx.restore();
+
+        if (heroVisible && !reducedMotion) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      function startAnim() {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (!reducedMotion && heroVisible) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      startAnim();
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          heroVisible = entries[0].isIntersecting;
+          if (heroVisible) startAnim();
+          else if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        }, { threshold: 0.05 });
+        io.observe(heroSec);
+      }
+
+      // ---------- MOBILE MENU ----------
+      const btnMobileMenu = document.getElementById('btnMobileMenu');
+      const mobileDrawer = document.getElementById('mobileMenuDrawer');
+      btnMobileMenu.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      });
+
+      // ---------- CONTACT FORM ----------
+      const contactForm = document.getElementById('contactForm');
+      function buildContactSummary() {
+        const nome = document.getElementById('cNome').value.trim() || 'Contato via Site';
+        const escopo = document.getElementById('cEscopo').value;
+        const det = document.getElementById('cDetalhes').value.trim() || 'Solicitação de contato técnico.';
+        return `Olá Eng. Gilson (AJR Engineering Solutions).\nNome/Empresa: ${nome}\nDemanda: ${escopo}\nDetalhes: ${det}`;
+      }
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = `https://wa.me/5527992241000?text=${encodeURIComponent(buildContactSummary())}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast('Abrindo atendimento no WhatsApp.');
+      });
+      document.getElementById('btnCopyBrief').addEventListener('click', () => {
+        copyText(buildContactSummary(), 'Resumo do atendimento copiado.');
+      });
+
+
+      // ---------- MULTI-DISCIPLINE NORMATIVE MATRIX FILTER ----------
+      const normBtns = document.querySelectorAll('.norm-filter');
+      const normItems = document.querySelectorAll('.norm-item');
+      normBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-norm-cat');
+          normBtns.forEach((b) => {
+            b.className = 'norm-filter rounded-lg border border-white/10 bg-obsidian/70 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-gold-400/50';
+          });
+          btn.className = 'norm-filter rounded-lg bg-gold-500 px-3 py-1.5 text-xs font-semibold text-obsidian';
+          normItems.forEach((item) => {
+            const match = cat === 'all' || item.getAttribute('data-cat') === cat;
+            item.classList.toggle('hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
