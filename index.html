@@ -13,10 +13,11 @@
   <meta property="og:title" content="AJR Engineering Solutions | Fiscalização e gestão de obras" />
   <meta property="og:description" content="AJR Engineering Solutions: engenharia civil, fiscalização e gestão de contratos de obras. Plataforma Brain Pilot com diário de obra, boletim de medição, BDI pelo TCU, Curva S e 22 calculadoras de engenharia. Demonstrações abertas com dados fictícios." />
   <meta property="og:url" content="https://alvesjunior13-droid.github.io/ajr-engineering/" />
-  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg" />
-  <meta property="og:image:alt" content="Ponte Estaiada Octávio Frias de Oliveira iluminada à noite" />
+  <meta property="og:image" content="https://alvesjunior13-droid.github.io/ajr-engineering/assets/og-terceira-ponte.jpg" />
+  <meta property="og:image:alt" content="Terceira Ponte iluminada à noite, Vitória, Espírito Santo" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg" imagesrcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1920px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg 1920w" imagesizes="100vw" />
+  <link rel="preload" as="image" href="assets/terceira-ponte-retrato-1080.webp" media="(max-width: 767px)" type="image/webp" />
+  <link rel="preload" as="image" href="assets/terceira-ponte-1920.webp" media="(min-width: 768px)" type="image/webp" />
   <title>AJR Engineering Solutions | Engenharia civil, gestão de obras e plataforma Brain Pilot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,7 +89,10 @@
       .cinema-camera { animation: none; transform: scale(1.02); }
     }
   </style>
-<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"AJR Engineering Solutions","url":"https://alvesjunior13-droid.github.io/ajr-engineering/","image":"https://alvesjunior13-droid.github.io/ajr-engineering/assets/og-terceira-ponte.jpg","telephone":"+55 27 99224-1000","taxID":"37.575.852/0001-17","address":{"@type":"PostalAddress","addressLocality":"Vitória","addressRegion":"ES","addressCountry":"BR"},"areaServed":"BR","founder":{"@type":"Person","name":"Gilson Alves Júnior","jobTitle":"Engenheiro Civil","identifier":"CREA-ES 057107/D"},"knowsAbout":["Fiscalização de obras","Boletim de medição","Lei 14.133/2021","Geotecnia","Drenagem urbana","Pavimentação","BDI Acórdão TCU 2622/2013"]}
+</script>
 </head>
 <body class="antialiased selection:bg-gold-500/30 selection:text-gold-400">
 <div role="note" style="background:#0B1424;color:#E2C068;border-bottom:1px solid rgba(207,163,73,.25);padding:6px 12px;text-align:center;font:600 12px Inter,system-ui;letter-spacing:.04em">Demonstrações com dados fictícios. Nada do que você digita é enviado.</div>
@@ -155,15 +159,14 @@
     <!-- HERO SECTION: CINEMATIC FULL-BLEED REAL PONTE ESTAIADA -->
     <section id="inicio" class="hero-bg-fallback relative flex h-[100svh] min-h-[600px] w-full flex-col justify-end overflow-hidden">
       <!-- Real Night Photograph with slow cinematic drone/camera drift -->
-      <img
-        id="heroBridgeImg"
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg"
-        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1920px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg 1920w"
-        sizes="100vw" fetchpriority="high" decoding="async"
-        alt="Ponte Estaiada Octávio Frias de Oliveira iluminada à noite"
-        referrerpolicy="no-referrer"
-        class="cinema-camera pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-78 brightness-[0.72] contrast-[1.18] saturate-[0.88]"
-      />
+      <picture>
+        <source media="(max-width: 767px)" type="image/webp" srcset="assets/terceira-ponte-retrato-1080.webp" />
+        <source media="(max-width: 767px)" srcset="assets/terceira-ponte-retrato-1080.jpg" />
+        <source type="image/webp" srcset="assets/terceira-ponte-1280.webp 1280w, assets/terceira-ponte-1920.webp 1920w" sizes="100vw" />
+        <img id="heroBridgeImg" src="assets/terceira-ponte-1920.jpg" srcset="assets/terceira-ponte-1280.jpg 1280w, assets/terceira-ponte-1920.jpg 1920w" sizes="100vw" fetchpriority="high" decoding="async" width="1920" height="1440"
+          alt="Terceira Ponte iluminada à noite, vista da orla de Vitória, Espírito Santo"
+          class="cinema-camera pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-78 brightness-[0.72] contrast-[1.18] saturate-[0.88]" />
+      </picture>
       <!-- Realistic Night Filming Light Layer (subtle cable shimmer & flowing traffic light trails) -->
       <canvas id="bridgeLightCanvas" class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
 
@@ -176,13 +179,13 @@
         </div>
       </div>
 
-      <!-- Sleek Black-Obsidian Cinema Framing (keeps the Ponte Estaiada highlighted without washing out) -->
+      <!-- Sleek Black-Obsidian Cinema Framing (keeps the bridge highlighted without washing out) -->
       <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_28%,rgba(6,11,20,0.72)_100%)]"></div>
       <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-obsidian/90 via-obsidian/45 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-obsidian via-obsidian/65 to-transparent"></div>
 
       <!-- Bottom-Left Minimalist Signature & Discreet Scroll Cue -->
-      <div class="relative z-10 mx-auto flex w-full max-w-7xl items-end justify-between gap-4 px-5 pb-9 sm:px-8 sm:pb-12">
+      <div class="relative z-10 mx-auto flex w-full max-w-7xl items-end justify-between gap-4 px-5 pb-16 sm:px-8 sm:pb-12">
         <div class="max-w-md border-l-2 border-gold-400/90 pl-4">
           <p class="text-base font-semibold tracking-wide text-white drop-shadow sm:text-xl">
             Fiscalização, medição e controle de contrato
@@ -190,6 +193,10 @@
           <p class="mt-1 text-xs font-medium uppercase tracking-[0.24em] text-gold-400 drop-shadow sm:text-sm">
             Brain Pilot · plataforma operacional
           </p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <a href="#plataforma-demo" class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gold-500 px-4 text-sm font-semibold text-obsidian shadow-lg transition hover:bg-gold-400">Abrir demonstração</a>
+            <a href="#contato" class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gold-400/70 bg-obsidian/50 px-4 text-sm font-semibold text-gold-400 backdrop-blur-md transition hover:border-gold-400">Solicitar atendimento</a>
+          </div>
         </div>
 
         <a href="#sobre" aria-label="Explorar o site" class="group flex flex-col items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-slate-300/80 transition hover:text-gold-400">
@@ -534,7 +541,7 @@
           </div>
           <div class="rounded-xl border border-gold-500/30 bg-obsidian/80 px-4 py-3 text-xs text-slate-300">
             <div class="font-semibold text-white">Responsável Técnico</div>
-            <div class="mt-0.5 text-gold-400">Engenheiro civil registrado no CREA &middot; identificação na proposta técnica</div>
+            <div class="mt-0.5 text-gold-400">Eng. Civil Gilson Alves Júnior &middot; CREA-ES 057107/D<br />CNPJ 37.575.852/0001-17 &middot; Vitória, Espírito Santo, Brasil</div>
           </div>
         </div>
 
@@ -581,6 +588,8 @@
             </h2>
             <p class="mt-4 text-sm leading-relaxed text-slate-400">
               Atendimento direto para construtoras, órgãos públicos, gerenciadoras e investidores em todo o Brasil.
+            </p>
+            <p class="mt-3 text-sm text-slate-300">AJR Engineering Solutions &middot; CNPJ 37.575.852/0001-17 &middot; Vitória, Espírito Santo, Brasil
             </p>
 
             <p class="mt-8 rounded-xl border border-gold-500/30 bg-slateCard/70 p-4 text-sm leading-relaxed text-slate-300">Fale direto pelo WhatsApp ou descreva a obra no formulário: o resumo segue pronto na mensagem.</p>
@@ -637,7 +646,7 @@
           <a href="#plataforma-demo" class="font-medium text-gold-400 hover:underline">Demonstrações</a> <a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycby5pv7Rfk6ffzziGW-qpGtFX27FNpDPOavvVdfBPq-KZ4kh94cokbZiLrOkTed2sy0o4A%2Fexec" data-bp-entrar="1" target="_blank" rel="noreferrer" class="hover:text-gold-400">Área privada</a>
         </div>
       </div>
-    <p class="mx-auto max-w-5xl px-4 pt-3 text-xs text-white/70">Foto da Ponte Octávio Frias de Oliveira: <a class="underline" href="https://commons.wikimedia.org/wiki/File:Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg">Marcosleal / Wikimedia Commons</a>, <a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Enquadramento e tratamento visual na página.</p></footer>
+    <p class="mx-auto max-w-5xl px-4 pt-3 text-xs text-white/70">AJR Engineering Solutions &middot; CNPJ 37.575.852/0001-17 &middot; Eng. Civil Gilson Alves Júnior, CREA-ES 057107/D &middot; Vitória, Espírito Santo, Brasil. Foto: Terceira Ponte, Vitória.</p></footer>
   </div>
 
   <script>
@@ -676,7 +685,7 @@
         document.body.removeChild(ta);
       }
 
-      // ---------- BRIDGE LIGHT ANIMATION (CALIBRATED TO PONTE ESTAIADA X-PYLON) ----------
+      // ---------- BRIDGE LIGHT ANIMATION (LUZES DA CAPA) ----------
       const canvas = document.getElementById('bridgeLightCanvas');
       const heroSec = document.getElementById('inicio');
       const ctx = canvas.getContext('2d');
@@ -684,9 +693,10 @@
       let heroVisible = true;
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Authentic architectural lighting on Ponte Estaiada stay cables (anchored LED wave, NO meteor shower) + subtle viaduct neon
+      // Architectural lighting (anchored LED wave, NO meteor shower) + subtle viaduct neon
       const stayCables = [];
-      for (let i = 0; i < 12; i++) {
+      // Cabos estaiados desligados: a foto agora é a Terceira Ponte (Vitória), sem estais.
+      for (let i = 0; i < 0; i++) {
         const t = i / 11;
         // Left fan anchored to X-pylon mast down to deck
         stayCables.push({
