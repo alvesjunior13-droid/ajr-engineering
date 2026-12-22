@@ -2,7 +2,21 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Brain Pilot: plataforma de fiscalização e gestão de obras com diário de obra, boletim de medição, BDI pelo TCU, Curva S e 22 calculadoras de engenharia. Demonstrações abertas com dados fictícios." />
+  <meta name="theme-color" content="#060B14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060B14'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23CFA349'%3EBP%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://alvesjunior13-droid.github.io/ajr-engineering/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Brain Pilot" />
+  <meta property="og:title" content="Brain Pilot | Fiscalização e gestão de obras" />
+  <meta property="og:description" content="Brain Pilot: plataforma de fiscalização e gestão de obras com diário de obra, boletim de medição, BDI pelo TCU, Curva S e 22 calculadoras de engenharia. Demonstrações abertas com dados fictícios." />
+  <meta property="og:url" content="https://alvesjunior13-droid.github.io/ajr-engineering/" />
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg" />
+  <meta property="og:image:alt" content="Ponte Estaiada Octávio Frias de Oliveira iluminada à noite" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg" imagesrcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1920px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg 1920w" imagesizes="100vw" />
   <title>Brain Pilot | Engenharia civil, gestão de obras e plataforma operacional · AJR Engineering Solutions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,7 +91,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body class="antialiased selection:bg-gold-500/30 selection:text-gold-400">
-<div role="status" style="background:#fae4a2;color:#1d2530;padding:8px 12px;text-align:center;font:600 14px system-ui">VITRINE DEMONSTRATIVA · DADOS FICTÍCIOS · SEM ENVIO</div>
+<div role="note" style="background:#0B1424;color:#E2C068;border-bottom:1px solid rgba(207,163,73,.25);padding:6px 12px;text-align:center;font:600 12px Inter,system-ui;letter-spacing:.04em">Demonstrações com dados fictícios. Nada do que você digita é enviado.</div>
 
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden max-w-sm rounded-xl border border-gold-500/40 bg-navy/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-md transition-all">
@@ -106,6 +120,7 @@
 
         <!-- Desktop Navigation -->
         <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+          <a href="#plataforma-demo" class="transition hover:text-gold-400">Demonstrações</a>
           <a href="#sobre" class="transition hover:text-gold-400">Sobre</a>
           <a href="#servicos" class="transition hover:text-gold-400">Serviços</a>
           <a href="#pilares" class="transition hover:text-gold-400">Pilares</a>
@@ -118,7 +133,7 @@
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             <span>Entrar</span>
           </a>
-          <button id="btnMobileMenu" type="button" aria-label="Abrir menu" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-gold-400/50 md:hidden">
+          <button id="btnMobileMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenuDrawer" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-gold-400/50 md:hidden">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
@@ -127,6 +142,7 @@
       <!-- Mobile Drawer -->
       <div id="mobileMenuDrawer" class="hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 backdrop-blur-xl md:hidden">
         <nav class="flex flex-col gap-3 text-sm font-medium text-slate-200">
+          <a href="#plataforma-demo" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Demonstrações</a>
           <a href="#sobre" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Sobre</a>
           <a href="#servicos" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Serviços</a>
           <a href="#pilares" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Pilares Técnicos</a>
@@ -141,7 +157,9 @@
       <!-- Real Night Photograph with slow cinematic drone/camera drift -->
       <img
         id="heroBridgeImg"
-        src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg"
+        srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1280px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg/1920px-Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg 1920w"
+        sizes="100vw" fetchpriority="high" decoding="async"
         alt="Ponte Estaiada Octávio Frias de Oliveira iluminada à noite"
         referrerpolicy="no-referrer"
         class="cinema-camera pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-78 brightness-[0.72] contrast-[1.18] saturate-[0.88]"
@@ -167,10 +185,10 @@
       <div class="relative z-10 mx-auto flex w-full max-w-7xl items-end justify-between gap-4 px-5 pb-9 sm:px-8 sm:pb-12">
         <div class="max-w-md border-l-2 border-gold-400/90 pl-4">
           <p class="text-base font-semibold tracking-wide text-white drop-shadow sm:text-xl">
-            Equipe técnica demonstrativa
+            Fiscalização, medição e controle de contrato
           </p>
           <p class="mt-1 text-xs font-medium uppercase tracking-[0.24em] text-gold-400 drop-shadow sm:text-sm">
-            registro ilustrativo
+            Brain Pilot · plataforma operacional
           </p>
         </div>
 
@@ -201,8 +219,8 @@
               <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </a>
             <a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycby5pv7Rfk6ffzziGW-qpGtFX27FNpDPOavvVdfBPq-KZ4kh94cokbZiLrOkTed2sy0o4A%2Fexec" rel="noreferrer" class="inline-flex items-center justify-center rounded-xl border border-gold-400/60 bg-slateCard/70 px-6 py-3 text-sm font-semibold text-gold-400 transition hover:bg-gold-500 hover:text-obsidian focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400">Área privada</a>
-            <a href="#contato" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-slateCard/70 px-6 py-3 text-sm font-semibold text-white transition hover:border-gold-400/60 hover:text-gold-400">
-              <span>Falar no WhatsApp</span>
+            <a href="#contato" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-slateCard/70 px-6 py-3 text-sm font-semibold text-white transition hover:border-gold-400/60 hover:text-gold-400">
+              <span>Solicitar atendimento</span>
             </a>
           </div>
         </div>
@@ -453,11 +471,11 @@
         </div>
 
         <div class="mt-10 grid gap-6 md:grid-cols-3">
-          <a href="#notas" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
+          <a href="#plataforma-demo" data-bp-tab="calcs" class="bp-open group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
             <div>
               <div class="flex items-center justify-between text-xs">
                 <span class="rounded-md bg-gold-500/15 px-2.5 py-1 font-semibold text-gold-400">01 &middot; Empolamento</span>
-                <span class="text-slate-500 group-hover:text-gold-400">Exemplo &rarr;</span>
+                <span class="text-slate-500 group-hover:text-gold-400">Calcular &rarr;</span>
               </div>
               <h3 class="mt-4 text-lg font-bold text-white group-hover:text-gold-400">
                 Como estimar o volume de solo para transporte depois da escavação?
@@ -466,14 +484,14 @@
                 Critérios práticos de corte, empolamento e dimensionamento de frota para evitar desvios em terraplenagem e medição.
               </p>
             </div>
-            <div class="mt-5 text-xs font-semibold text-gold-400">Exemplo editorial fictício</div>
+            <div class="mt-5 text-xs font-semibold text-gold-400">Abrir a calculadora com dados fictícios</div>
           </a>
 
-          <a href="#notas" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
+          <a href="#plataforma-demo" data-bp-tab="calcs" class="bp-open group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
             <div>
               <div class="flex items-center justify-between text-xs">
                 <span class="rounded-md bg-gold-500/15 px-2.5 py-1 font-semibold text-gold-400">02 &middot; Taludes</span>
-                <span class="text-slate-500 group-hover:text-gold-400">Exemplo &rarr;</span>
+                <span class="text-slate-500 group-hover:text-gold-400">Calcular &rarr;</span>
               </div>
               <h3 class="mt-4 text-lg font-bold text-white group-hover:text-gold-400">
                 Para onde vai a água antes de estabilizar um talude?
@@ -482,14 +500,14 @@
                 Drenagem superficial e profunda como ponto de partida geotécnico antes de qualquer intervenção de contenção.
               </p>
             </div>
-            <div class="mt-5 text-xs font-semibold text-gold-400">Exemplo editorial fictício</div>
+            <div class="mt-5 text-xs font-semibold text-gold-400">Abrir a calculadora com dados fictícios</div>
           </a>
 
-          <a href="#notas" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
+          <a href="#plataforma-demo" data-bp-tab="auditoria" class="bp-open group flex flex-col justify-between rounded-2xl border border-white/10 bg-slateCard/80 p-6 transition hover:border-gold-500/50 hover:bg-slateCard">
             <div>
               <div class="flex items-center justify-between text-xs">
                 <span class="rounded-md bg-gold-500/15 px-2.5 py-1 font-semibold text-gold-400">03 &middot; CAPEX / OPEX</span>
-                <span class="text-slate-500 group-hover:text-gold-400">Exemplo &rarr;</span>
+                <span class="text-slate-500 group-hover:text-gold-400">Calcular &rarr;</span>
               </div>
               <h3 class="mt-4 text-lg font-bold text-white group-hover:text-gold-400">
                 Como comparar o custo de construir com o de manter?
@@ -498,7 +516,7 @@
                 Análise de ciclo de vida e tomada de decisão econômica para obras públicas e investimentos em infraestrutura.
               </p>
             </div>
-            <div class="mt-5 text-xs font-semibold text-gold-400">Exemplo editorial fictício</div>
+            <div class="mt-5 text-xs font-semibold text-gold-400">Abrir a calculadora com dados fictícios</div>
           </a>
         </div>
       </div>
@@ -516,7 +534,7 @@
           </div>
           <div class="rounded-xl border border-gold-500/30 bg-obsidian/80 px-4 py-3 text-xs text-slate-300">
             <div class="font-semibold text-white">Responsável Técnico</div>
-            <div class="mt-0.5 text-gold-400">Equipe técnica demonstrativa &middot; registro ilustrativo</div>
+            <div class="mt-0.5 text-gold-400">Engenheiro civil registrado no CREA &middot; identificação na proposta técnica</div>
           </div>
         </div>
 
@@ -565,33 +583,13 @@
               Atendimento direto para construtoras, órgãos públicos, gerenciadoras e investidores em todo o Brasil.
             </p>
 
-            <div class="mt-8 space-y-4">
-              <a href="#contato" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 rounded-xl border border-white/10 bg-slateCard/80 p-4 transition hover:border-gold-500/40">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-500/15 text-gold-400">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                </div>
-                <div>
-                  <div class="text-xs text-slate-400">WhatsApp Comercial</div>
-                  <div class="font-semibold text-white">Canal de demonstração</div>
-                </div>
-              </a>
-
-              <a href="#contato" class="flex items-center gap-4 rounded-xl border border-white/10 bg-slateCard/80 p-4 transition hover:border-gold-500/40">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-500/15 text-gold-400">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </div>
-                <div>
-                  <div class="text-xs text-slate-400">E-mail Técnico</div>
-                  <div class="font-semibold text-white">contato não disponível na prévia</div>
-                </div>
-              </a>
-            </div>
+            <p class="mt-8 rounded-xl border border-gold-500/30 bg-slateCard/70 p-4 text-sm leading-relaxed text-slate-300">Descreva a obra ou o contrato no formulário. O resumo sai pronto para colar no seu e-mail ou mensagem.</p>
           </div>
 
           <!-- Interactive Technical Contact Form -->
           <div class="rounded-2xl border border-white/10 bg-slateCard/75 p-6 sm:p-8 lg:col-span-7">
             <h3 class="text-lg font-bold text-white">Solicitar Atendimento Técnico</h3>
-            <p class="mt-1 text-xs text-slate-400">Preencha os dados básicos para encaminhar o escopo diretamente pelo WhatsApp ou copiar o resumo.</p>
+            <p class="mt-1 text-xs text-slate-400">Preencha os dados básicos e copie o resumo do escopo.</p>
             <form id="contactForm" class="mt-6 space-y-4">
               <div class="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -614,7 +612,7 @@
               </div>
               <div class="flex flex-wrap gap-3 pt-2">
                 <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-gold-500 px-5 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-400">
-                  <span>Simular envio</span>
+                  <span>Gerar e copiar resumo</span>
                 </button>
                 <button id="btnCopyBrief" type="button" class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-gold-400/50">
                   <span>Copiar Resumo</span>
@@ -795,7 +793,7 @@
       // ---------- MOBILE MENU ----------
       const btnMobileMenu = document.getElementById('btnMobileMenu');
       const mobileDrawer = document.getElementById('mobileMenuDrawer');
-      btnMobileMenu.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+      btnMobileMenu.addEventListener('click', () => { const open = mobileDrawer.classList.toggle('hidden') === false; btnMobileMenu.setAttribute('aria-expanded', String(open)); });
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
         link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
       });
@@ -806,11 +804,11 @@
         const nome = document.getElementById('cNome').value.trim() || 'Contato via Site';
         const escopo = document.getElementById('cEscopo').value;
         const det = document.getElementById('cDetalhes').value.trim() || 'Solicitação de contato técnico.';
-        return `Demonstração AJR Engineering Solutions.\nNome/Empresa: ${nome}\nDemanda: ${escopo}\nDetalhes: ${det}`;
+        return `Solicitação de atendimento · Brain Pilot\nNome/Empresa: ${nome}\nDemanda: ${escopo}\nDetalhes: ${det}`;
       }
       contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        showToast('Demonstração: nenhuma mensagem foi enviada.');
+        copyText(buildContactSummary(), 'Resumo copiado. Cole no seu e-mail ou mensagem.');
       });
       document.getElementById('btnCopyBrief').addEventListener('click', () => {
         copyText(buildContactSummary(), 'Resumo do atendimento copiado.');
@@ -886,6 +884,7 @@
   top.setAttribute('tabindex','-1');
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{floating.hidden=entry.isIntersecting; if(floating.hidden&&document.activeElement===floating)top.focus({preventScroll:true});},{threshold:0.2}).observe(top);
   document.querySelectorAll('.ajr-go-home').forEach(link=>link.addEventListener('click',()=>{try{playIosClick('home');}catch{} top.focus({preventScroll:true});}));
+  document.querySelectorAll('.bp-open').forEach(el=>el.addEventListener('click',()=>{try{playIosClick('tap');}catch{}}));
 })();
 </script>
 </body>
