@@ -793,7 +793,7 @@
         // 2. Drones: percorrem tabuleiro e pilares como um fio de luz; sobem desenhando a espiral áurea
         //    (base da logo) e a espiral se curva no J e no A da logo AJR; depois descem de volta à ponte.
         const D = window.__ajrDrones || (window.__ajrDrones = {});
-        const N = portrait ? 460 : 720;
+        const N = portrait ? 1000 : 1600;
         const sample = (draw, cw, chh, step) => { const c = document.createElement('canvas'); c.width = cw; c.height = chh; const x = c.getContext('2d'); draw(x); const d = x.getImageData(0, 0, cw, chh).data; const pts = []; for (let yy = 0; yy < chh; yy += step) for (let xx = 0; xx < cw; xx += step) if (d[(yy * cw + xx) * 4 + 3] > 120) pts.push([xx / cw - 0.5, yy / chh - 0.5]); return pts; };
         const sprite = (r, g, b) => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.18, `rgba(${r},${g},${b},0.95)`); gr.addColorStop(0.45, `rgba(${r},${g},${b},0.26)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return c; };
         if (!D.spiral || D.n !== N) {
@@ -813,70 +813,122 @@
           D.logoEl = document.querySelector('.logo-bg-fade img');
           D.seed = Array.from({ length: N }, (_, k) => [((k * 0.754877) % 1), ((k * 0.569840) % 1), ((k * 0.381966) % 1)]);
         }
+        // Logo dividida em J e A (pela haste vertical); cada enxame tem a sua espiral e o seu traço.
         if (!D.logo && D.logoEl && D.logoEl.complete && D.logoEl.naturalWidth) {
           const lw = D.logoEl.naturalWidth, lh = D.logoEl.naturalHeight, s2 = 320 / Math.max(lw, lh);
-          let lp = sample(x => x.drawImage(D.logoEl, 0, 0, lw * s2, lh * s2), Math.ceil(lw * s2), Math.ceil(lh * s2), 1).map(p => [p[0] * lw / lh, p[1]]);
-          const pts = []; for (let k = 0; k < N; k++) pts.push(lp[Math.floor(k * lp.length / N)]);
-          // Cada drone da espiral vai ao ponto mais próximo da logo: a espiral se curva no J e no A, sem embaralhar.
-          const used = new Uint8Array(N), match = new Array(N);
-          const sr = 8 / 8 * 1.0, lr = 1.0;
-          for (let k = 0; k < N; k++) { const a = D.spiral[k]; let best = -1, bd = 1e9; for (let q = 0; q < N; q++) { if (used[q]) continue; const dx = pts[q][0] * lr - a[0] * sr, dy = pts[q][1] * lr - a[1] * sr, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = q; } } used[best] = 1; match[k] = pts[best]; }
-          D.logo = match;
+          const lp = sample(x => x.drawImage(D.logoEl, 0, 0, lw * s2, lh * s2), Math.ceil(lw * s2), Math.ceil(lh * s2), 1).map(p => [p[0] * lw / lh, p[1]]);
+          const bins = new Array(64).fill(0); let mnx = 1e9, mxx = -1e9; lp.forEach(p => { mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); });
+          lp.forEach(p => bins[Math.min(63, Math.floor((p[0] - mnx) / (mxx - mnx + 1e-9) * 64))]++);
+          let bi = 0; for (let q = 1; q < 64; q++) if (bins[q] > bins[bi]) bi = q;
+          const stem = mnx + (bi + 0.5) / 64 * (mxx - mnx), eps = (mxx - mnx) * 0.035;
+          const Jp = lp.filter(p => p[0] <= stem + eps), Ap = lp.filter(p => p[0] >= stem - eps);
+          const half = Math.floor(N / 2);
+          const pickN = (arr, n) => { const o = []; for (let q = 0; q < n; q++) o.push(arr[Math.floor(q * arr.length / n)]); return o; };
+          const cen = (arr) => { let a = 0, b = 0; arr.forEach(p => { a += p[0]; b += p[1]; }); return [a / arr.length, b / arr.length]; };
+          const box = (arr) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; arr.forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); return [x0, y0, x1, y1]; };
+          const match = (src, dst) => { const used = new Uint8Array(dst.length), out = new Array(src.length); for (let k = 0; k < src.length; k++) { const a = src[k]; let best = 0, bd = 1e9; for (let q = 0; q < dst.length; q++) { if (used[q]) continue; const dx = dst[q][0] - a[0], dy = dst[q][1] - a[1], dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = q; } } used[best] = 1; out[k] = dst[best]; } return out; };
+          const J = pickN(Jp, half), A = pickN(Ap, N - half);
+          const cJ = cen(J), cA = cen(A);
+          // Espiral de cada enxame, do tamanho da letra, centrada na letra; pareada ao ponto mais próximo do traço.
+          const spir = (n, c, scale) => { const o = []; for (let q = 0; q < n; q++) { const b = D.spiral[Math.floor(q * D.spiral.length / n)]; o.push([c[0] + b[0] * scale, c[1] + b[1] * scale]); } return o; };
+          const sJ = spir(half, cJ, 0.52), sA = spir(N - half, cA, 0.52);
+          D.J = { sp: sJ, tg: match(sJ, J), c: cJ };
+          D.A = { sp: sA, tg: match(sA, A), c: cA, box: box(A) };
+          D.logo = true;
         }
-        const CYCLE = 30, T = (typeof window.__ajrFT === 'number' ? window.__ajrFT : sec % CYCLE); window.__ajrT = T;
-        const ease = (t) => t <= 0 ? 0 : t >= 1 ? 1 : (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-        // Área do céu: abaixo do cabeçalho e acima dos postes da ponte (nada cobre as luzes).
+        const CYCLE = 58, T = (typeof window.__ajrFT === 'number' ? window.__ajrFT : sec % CYCLE); window.__ajrT = T;
+        const smooth = (t) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * t * (t * (t * 6 - 15) + 10);
         const skyTop = Math.max(78, h * 0.09), skyBot = P(0.5, portrait ? 0.345 : 0.29)[1] - 10 * unit;
         const fh = Math.max(60, skyBot - skyTop), fcy = (skyTop + skyBot) / 2;
         const fcx = w * (portrait ? 0.5 : 0.63);
         const S = Math.min(fh * 0.94, w * (portrait ? 0.86 : 0.5) / 1.625);
-        const toSky = (p) => [fcx + p[0] * S, fcy + p[1] * S];
-        // Fio de luz: tabuleiro de ponta a ponta, descendo e subindo nos pilares (desenho do caminho em coordenadas da foto).
         const piers = portrait ? [.05, .135, .255, .49] : [.045, .1, .205, .405, .73];
         const pierBot = portrait ? 0.545 : 0.585;
         if (!D.path || D.pw !== w || D.ph !== h || D.pp !== portrait) {
-          const pts = []; let last = 0;
-          const add = (x, y) => pts.push([x, y]);
+          const pts = []; const add = (x, y) => pts.push([x, y]);
           add(...onDeck(-0.02, -0.012));
           piers.forEach(px => { add(...onDeck(px - 0.006, -0.012)); add(...P(px - 0.006, deckY(px) + 0.03)); add(...P(px - 0.006, pierBot)); add(...P(px + 0.006, pierBot)); add(...P(px + 0.006, deckY(px) + 0.03)); add(...onDeck(px + 0.006, -0.012)); });
           add(...onDeck(1.02, -0.012)); add(...onDeck(1.02, 0.03)); add(...onDeck(-0.02, 0.03)); add(...onDeck(-0.02, -0.012));
           const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
           D.path = pts; D.cum = cum; D.L = cum[cum.length - 1]; D.pw = w; D.ph = h; D.pp = portrait;
         }
-        const along = (d) => { const L = D.L; d = ((d % L) + L) % L; let k = 1; while (k < D.cum.length - 1 && D.cum[k] < d) k++; const a = D.path[k - 1], b = D.path[k], t = (d - D.cum[k - 1]) / Math.max(1e-6, D.cum[k] - D.cum[k - 1]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
-        const V = 0.035;
+        const along = (d) => { const L = D.L; d = ((d % L) + L) % L; let lo = 1, hi = D.cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (D.cum[m] < d) lo = m + 1; else hi = m; } const a = D.path[lo - 1], b = D.path[lo], t = (d - D.cum[lo - 1]) / Math.max(1e-6, D.cum[lo] - D.cum[lo - 1]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+        const V = 0.012;
         const pathPos = (k, t) => along(((k / N) + V * t) * D.L);
-        const rankAt = (k, t) => Math.floor((((k / N) + V * t) % 1) * N);
-        const breathe = 1 + 0.012 * Math.sin(sec * 0.8);
+        if (!D.prev || D.prev.length !== N * 2) D.prev = new Float32Array(N * 2).fill(-1);
+        // Cronograma (58 s):
+        //  0–12 fio de luz percorre tabuleiro e pilares
+        // 12–21 dois enxames sobem, um de cada extremo da ponte, e cada um forma a sua espiral áurea girando
+        // 21–26 cada espiral se curva na sua letra: J à esquerda, A à direita
+        // 26–33 J e A circulam um em torno do outro, em profundidade
+        // 33–37 as letras se encaixam na logo · 37–46 logo com uma espiral de luz correndo dentro do A
+        // 46–52 a logo se desfaz em fio e desce · 52–58 de volta ao fio de luz na ponte
+        const sep = S * (portrait ? 0.42 : 0.62);
+        let ox2 = sep, oz = 0;
+        if (T >= 26 && T < 33) { const th = smooth((T - 26) / 7) * Math.PI * 2; ox2 = Math.cos(th) * sep; oz = Math.sin(th) * 0.55; }
+        else if (T >= 33) { ox2 = sep * (1 - smooth((T - 33) / 4)); }
+        const yaw = Math.sin(sec * 0.17) * (T >= 37 ? 0.22 : 0.1);
+        const proj = (p, offx, offz) => { const x0 = p[0] * S + offx, z0 = (offz || 0) * S; const x3 = x0 * Math.cos(yaw) + z0 * Math.sin(yaw), z3 = -x0 * Math.sin(yaw) + z0 * Math.cos(yaw); const f = 3 * S / (3 * S + z3); return [fcx + x3 * f, fcy + p[1] * S * f, f]; };
+        const rotAbout = (p, c, a) => { const dx = p[0] - c[0], dy = p[1] - c[1], ca = Math.cos(a), sa = Math.sin(a); return [c[0] + dx * ca - dy * sa, c[1] + dx * sa + dy * ca]; };
+        const half = Math.floor(N / 2);
+        const flow = (k, amp) => [Math.sin(sec * 0.6 + k * 0.37) * amp + Math.sin(sec * 0.23 + k * 1.7) * amp * 0.6, Math.cos(sec * 0.5 + k * 0.53) * amp * 0.7];
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (let k = 0; k < N; k++) {
           const sd = D.seed[k];
-          let x, y, gm = 0, al = 0.9;
-          const r9 = rankAt(k, 10), sIdx = r9;
-          const spP = toSky(D.spiral[sIdx]);
-          const lgP = D.logo ? toSky(D.logo[sIdx]) : spP;
-          if (T < 10) { [x, y] = pathPos(k, T); al = 0.8; }
-          else if (T < 16) {
-            const p0 = pathPos(k, 10); const lag = (sIdx / N) * 3.2; const t = ease((T - 10 - lag) / 1.6);
-            const mx = (p0[0] + spP[0]) / 2, my = Math.min(p0[1], spP[1]) - 30 * unit;
-            x = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * mx + t * t * spP[0]; y = (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * my + t * t * spP[1];
-            gm = t; al = 0.8 + 0.15 * t;
-            if (sIdx >= D.nA) al *= Math.min(1, Math.max(0.15, (T - 13.5) / 1.5));
+          let x, y, gm = 0, al = 0.85, f = 1;
+          if (!D.logo) { [x, y] = pathPos(k, T); }
+          else {
+            const left = k < half, G = left ? D.J : D.A, q = left ? k : k - half, n = left ? half : N - half;
+            const side = left ? -1 : 1;
+            const offx = side * ox2, offz = side * oz;
+            const spinA = T < 21 ? (21 - T) * 0.32 * side : 0;
+            const spRaw = rotAbout(G.sp[q], G.c, spinA);
+            const spP = proj(spRaw, offx, offz), tgP = proj(G.tg[q], offx, offz);
+            const order = q / n;
+            if (T < 12 || T >= 52) { [x, y] = pathPos(k, T < 12 ? T : T - CYCLE); al = 0.72; if (T >= 52) al *= smooth((T - 52) / 2); }
+            else if (T < 21) {
+              const start = pathPos(k, 12);
+              const home = onDeck(left ? 0.02 : 0.98, -0.02);
+              const t1 = smooth((T - 12 - sd[2] * 1.5) / 2.6);
+              const t2 = smooth((T - 14.2 - order * 3.4) / 3.2);
+              const gx = start[0] + (home[0] - start[0]) * t1, gy = start[1] + (home[1] - start[1]) * t1;
+              const u = 1 - t2, c = [gx + side * S * 0.2, Math.min(gy, spP[1]) - fh * (0.3 + sd[1] * 0.35)];
+              x = u * u * gx + 2 * u * t2 * c[0] + t2 * t2 * spP[0]; y = u * u * gy + 2 * u * t2 * c[1] + t2 * t2 * spP[1];
+              gm = 0.35 * t2; al = 0.72 + 0.2 * t2; f = 1 + (spP[2] - 1) * t2;
+            }
+            else if (T < 26) { const t = smooth((T - 21 - order * 1.4) / 3.2); x = spP[0] + (tgP[0] - spP[0]) * t; y = spP[1] + (tgP[1] - spP[1]) * t; f = tgP[2]; gm = 0.35 + 0.65 * t; al = 0.92; }
+            else if (T < 46) { x = tgP[0]; y = tgP[1]; f = tgP[2]; gm = 1; al = 0.95; }
+            else { const end = pathPos(k, 52 - CYCLE); const t = smooth((T - 46 - (1 - order) * 1.8) / 3.8); const u = 1 - t; const c = [(tgP[0] + end[0]) / 2 + side * S * 0.3, Math.min(tgP[1], end[1]) - fh * 0.15]; x = u * u * tgP[0] + 2 * u * t * c[0] + t * t * end[0]; y = u * u * tgP[1] + 2 * u * t * c[1] + t * t * end[1]; gm = 1 - t; al = 0.92 - 0.2 * t; }
+            if (T >= 12 && T < 46) { const settle = T < 21 ? 1 : (T < 26 ? 0.55 : 0.22); const fl = flow(k, 1.1 * unit * settle); x += fl[0]; y += fl[1]; }
           }
-          else if (T < 19.5) { x = spP[0]; y = spP[1]; gm = 1; }
-          else if (T < 23) { const t = ease((T - 19.5 - sd[2] * 0.5) / 2.6); x = spP[0] + (lgP[0] - spP[0]) * t; y = spP[1] + (lgP[1] - spP[1]) * t; gm = 1; }
-          else if (T < 26.5) { x = lgP[0]; y = lgP[1]; gm = 1; x = fcx + (x - fcx) * breathe; y = fcy + (y - fcy) * breathe; }
-          else { const p1 = pathPos(k, CYCLE); const t = ease((T - 26.5 - sd[2] * 0.6) / 2.8); x = lgP[0] + (p1[0] - lgP[0]) * t; y = lgP[1] + (p1[1] - lgP[1]) * t; gm = 1 - t; al = 0.9 - 0.1 * t; }
-          if (x < -10 || x > w + 10) continue;
-          const shimmer = 0.8 + 0.2 * Math.sin(sec * 2.4 + x * 0.015 + y * 0.01);
-          const r = Math.max(2.2, 3.2 * unit);
-          if (gm < 0.99) { ctx.globalAlpha = al * shimmer * (1 - gm); ctx.drawImage(D.spW, x - r, y - r, r * 2, r * 2); }
-          if (gm > 0.01) { ctx.globalAlpha = al * shimmer * gm; ctx.drawImage(D.spG, x - r, y - r, r * 2, r * 2); }
+          if (x < -10 || x > w + 10) { D.prev[k * 2] = -1; continue; }
+          const wave = T >= 37 && T < 46 ? 0.7 + 0.3 * Math.max(0, Math.sin((x - fcx) * 0.03 - sec * 1.8)) : 0.86 + 0.14 * Math.sin(sec * 1.7 + k);
+          const r = Math.max(1.7, 2.4 * unit * f);
+          const px = D.prev[k * 2], py = D.prev[k * 2 + 1], a1 = al * wave;
+          if (px >= 0) { const d2 = (x - px) * (x - px) + (y - py) * (y - py); if (d2 > 3 && d2 < 2500) { ctx.globalAlpha = a1 * 0.33; ctx.drawImage(gm > 0.5 ? D.spG : D.spW, (x + px) / 2 - r * 0.8, (y + py) / 2 - r * 0.8, r * 1.6, r * 1.6); } }
+          if (gm < 0.99) { ctx.globalAlpha = a1 * (1 - gm); ctx.drawImage(D.spW, x - r, y - r, r * 2, r * 2); }
+          if (gm > 0.01) { ctx.globalAlpha = a1 * gm; ctx.drawImage(D.spG, x - r, y - r, r * 2, r * 2); }
+          D.prev[k * 2] = x; D.prev[k * 2 + 1] = y;
+        }
+        // Espiral áurea de luz branca correndo dentro do A enquanto a logo está montada.
+        if (D.logo && T >= 37 && T < 46) {
+          const fade = smooth((T - 37) / 1.5) * (1 - smooth((T - 44.5) / 1.5));
+          const b = D.A.box, bw = b[2] - b[0], bh = b[3] - b[1], M = 90;
+          for (let q = 0; q < M; q++) {
+            const u = (q / M + sec * 0.05) % 1;
+            const pt = D.spiral[Math.floor(u * D.nA)];
+            const lp = [b[0] + bw * 0.5 + pt[0] * bw * 0.62, b[1] + bh * 0.5 + pt[1] * bh * 0.62];
+            const pp = proj(lp, 0, 0);
+            const tail = Math.pow(q / M, 2);
+            ctx.globalAlpha = fade * (0.25 + 0.75 * tail);
+            const r = 2.1 * unit * (0.6 + 0.6 * tail);
+            ctx.drawImage(D.spW, pp[0] - r, pp[1] - r, r * 2, r * 2);
+          }
         }
         ctx.restore();
         const wm = document.querySelector('.logo-bg-fade');
-        if (wm) { const on = T > 10 && T < 28; if (wm.__on !== on) { wm.__on = on; wm.style.transition = 'opacity 1.2s ease'; wm.style.opacity = on ? '0.08' : ''; } }
+        if (wm) { const on = T > 12 && T < 52; if (wm.__on !== on) { wm.__on = on; wm.style.transition = 'opacity 1.2s ease'; wm.style.opacity = on ? '0.08' : ''; } }
         ctx.restore();
 
         if (heroVisible) {
