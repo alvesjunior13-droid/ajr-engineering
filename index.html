@@ -86,15 +86,15 @@
       mask-image: radial-gradient(ellipse at 38% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 92%);
     }
     html.bpx-calm .cinema-camera { animation: none; transform: scale(1.02); }
-      #heroFullBtn[hidden]{display:none!important}
-    /* Celular: filme inteiro na largura da tela (sem cortar nem ampliar), fundo desfocado do próprio show */
-    #heroFilmBg{background:url(assets/capa-drones-poster.jpg) center/cover no-repeat;filter:blur(22px) brightness(.45) saturate(1.1);transform:scale(1.15)}
+    /* Show AJR: fallback visual sem autoplay, inclusive no Safari e com animações desligadas. */
+    #heroFilmBg{opacity:1;background:url(assets/capa-drones-poster.jpg) center/cover no-repeat;pointer-events:none}
     @media (max-width:767px){
-      #inicio.film-on #heroFilmBg{opacity:1}
-      #heroFilm{object-fit:contain!important;object-position:50% 34%!important;transform:scale(1.32);transform-origin:50% 34%}
+      #heroFilmBg{background-size:contain;background-position:50% 34%;background-color:#0B1019}
+      #inicio.film-on #heroFilmBg{background-size:cover;filter:blur(22px) brightness(.45) saturate(1.1);transform:scale(1.15)}
+      #heroFilm{object-fit:contain!important;object-position:50% 34%!important;transform:none}
       #inicio.film-on .logo-bg-fade{display:none!important}
     }
-    @media (min-width:768px){ #heroFilmBg{display:none} }
+    @media (min-width:768px){ #inicio.film-on #heroFilmBg{display:none} }
     #inicio.film-on #bridgeLightCanvas{display:none}
 </style>
 <meta name="robots" content="index, follow">
@@ -175,7 +175,7 @@
           alt="Terceira Ponte iluminada à noite, vista da orla de Vitória, Espírito Santo"
           class="cinema-camera pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-78 brightness-[0.72] contrast-[1.18] saturate-[0.88]" />
       </picture>
-      <div id="heroFilmBg" aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-1000"></div>
+      <div id="heroFilmBg" aria-hidden="true" class="pointer-events-none absolute inset-0 transition-opacity duration-1000"></div>
       <!-- Show de drones (Google Flow, cena "Show de drones AJR - v3"): corte de 30 s em loop, começa mudo -->
       <video id="heroFilm" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000" style="object-position:50% 12%" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/capa-drones-poster.jpg" aria-label="Show de drones sobre a Terceira Ponte formando a logo AJR">
         <source src="assets/capa-drones-30s-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
@@ -186,8 +186,8 @@
           <svg class="film-ico-off h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
           <svg class="film-ico-on hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
         </button>
-        <button id="heroFullBtn" type="button" hidden aria-label="Ver o filme completo do show de drones" title="Ver o filme completo" class="inline-flex h-11 items-center justify-center gap-1.5 rounded-full [&[hidden]]:hidden border border-gold-400/60 bg-obsidian/55 px-3 text-xs font-semibold text-gold-400 backdrop-blur-md transition hover:border-gold-400">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="hidden sm:inline">Filme completo</span>
+        <button id="heroFullBtn" type="button" aria-label="Ver o filme completo do show de drones" title="Ver o filme completo" class="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-gold-400/60 bg-obsidian/55 px-3 text-xs font-semibold text-gold-400 backdrop-blur-md transition hover:border-gold-400">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ver drones</span>
         </button>
       </div>
       <!-- Realistic Night Filming Light Layer (subtle cable shimmer & flowing traffic light trails) -->
@@ -1400,11 +1400,12 @@ html[data-bpx="private"] .pill,html[data-bpx="private"] .chip,html[data-bpx="app
   var hero=document.getElementById('inicio'), v=document.getElementById('heroFilm'), sb=document.getElementById('heroSoundBtn'), fb=document.getElementById('heroFullBtn');
   var m=document.getElementById('filmModal'), fv=document.getElementById('filmFull'), fc=document.getElementById('filmClose');
   if(!v||!hero) return;
+  var modalOpen=false;
   var calm=function(){return document.documentElement.classList.contains('bpx-calm');};
   function on(){ hero.classList.add('film-on'); v.style.opacity='1'; }
   v.addEventListener('playing', on);
   v.addEventListener('error', function(){ hero.classList.remove('film-on'); v.style.opacity='0'; }, true);
-  function tryPlay(){ if(calm()){ v.pause(); return; } var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  function tryPlay(){ if(calm()||modalOpen||document.hidden){ v.pause(); return; } var p=v.play(); if(p&&p.catch) p.catch(function(){ if(v.paused){hero.classList.remove('film-on');v.style.opacity='0';} }); }
   ['touchstart','pointerdown','scroll'].forEach(function(ev){ window.addEventListener(ev, function once(){ if(v.paused) tryPlay(); window.removeEventListener(ev, once); }, {passive:true}); });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) tryPlay(); });
   v.addEventListener('canplay', function(){ if(v.paused) tryPlay(); });
@@ -1412,8 +1413,8 @@ html[data-bpx="private"] .pill,html[data-bpx="private"] .chip,html[data-bpx="app
   new MutationObserver(function(){ if(calm()) v.pause(); else tryPlay(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   function setSound(onS){ v.muted=!onS; if(onS){ v.volume=0.8; tryPlay(); } sb.setAttribute('aria-pressed', String(onS)); sb.setAttribute('aria-label', onS?'Desligar o som do vídeo':'Ligar o som do vídeo'); sb.title=onS?'Desligar o som':'Ligar o som'; sb.querySelector('.film-ico-on').classList.toggle('hidden',!onS); sb.querySelector('.film-ico-off').classList.toggle('hidden',onS); }
   sb.addEventListener('click', function(){ setSound(v.muted); });
-  function openFull(){ v.pause(); m.classList.remove('hidden'); m.classList.add('flex'); fv.currentTime=0; var p=fv.play(); if(p&&p.catch) p.catch(function(){}); }
-  function closeFull(){ fv.pause(); m.classList.add('hidden'); m.classList.remove('flex'); tryPlay(); }
+  function openFull(){ modalOpen=true; v.pause(); m.classList.remove('hidden'); m.classList.add('flex'); try{fv.currentTime=0;}catch(e){} var p=fv.play(); if(p&&p.catch) p.catch(function(){}); }
+  function closeFull(){ fv.pause(); m.classList.add('hidden'); m.classList.remove('flex'); modalOpen=false; tryPlay(); }
   fb.addEventListener('click', openFull); fc.addEventListener('click', closeFull);
   m.addEventListener('click', function(e){ if(e.target===m) closeFull(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !m.classList.contains('hidden')) closeFull(); });
