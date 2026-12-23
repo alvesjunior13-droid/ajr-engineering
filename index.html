@@ -87,6 +87,15 @@
     }
     html.bpx-calm .cinema-camera { animation: none; transform: scale(1.02); }
       #heroFullBtn[hidden]{display:none!important}
+    /* Celular: filme inteiro na largura da tela (sem cortar nem ampliar), fundo desfocado do próprio show */
+    #heroFilmBg{background:url(assets/capa-drones-poster.jpg) center/cover no-repeat;filter:blur(22px) brightness(.45) saturate(1.1);transform:scale(1.15)}
+    @media (max-width:767px){
+      #inicio.film-on #heroFilmBg{opacity:1}
+      #heroFilm{object-fit:contain!important;object-position:50% 34%!important;transform:scale(1.32);transform-origin:50% 34%}
+      #inicio.film-on .logo-bg-fade{display:none!important}
+    }
+    @media (min-width:768px){ #heroFilmBg{display:none} }
+    #inicio.film-on #bridgeLightCanvas{display:none}
 </style>
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">
@@ -166,9 +175,10 @@
           alt="Terceira Ponte iluminada à noite, vista da orla de Vitória, Espírito Santo"
           class="cinema-camera pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-78 brightness-[0.72] contrast-[1.18] saturate-[0.88]" />
       </picture>
+      <div id="heroFilmBg" aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-1000"></div>
       <!-- Show de drones (Google Flow, cena "Show de drones AJR - v3"): corte de 30 s em loop, começa mudo -->
-      <video id="heroFilm" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000" style="object-position:50% 12%" muted loop playsinline preload="metadata" poster="assets/capa-drones-poster.jpg" aria-label="Show de drones sobre a Terceira Ponte formando a logo AJR">
-        <source src="assets/capa-drones-30s-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+      <video id="heroFilm" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000" style="object-position:50% 12%" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/capa-drones-poster.jpg" aria-label="Show de drones sobre a Terceira Ponte formando a logo AJR">
+        <source src="assets/capa-drones-30s-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
         <source src="assets/capa-drones-30s-1080.mp4" type="video/mp4" />
       </video>
       <div class="absolute right-4 top-20 z-20 flex gap-2 sm:right-8 sm:top-24">
@@ -1395,6 +1405,9 @@ html[data-bpx="private"] .pill,html[data-bpx="private"] .chip,html[data-bpx="app
   v.addEventListener('playing', on);
   v.addEventListener('error', function(){ hero.classList.remove('film-on'); v.style.opacity='0'; }, true);
   function tryPlay(){ if(calm()){ v.pause(); return; } var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  ['touchstart','pointerdown','scroll'].forEach(function(ev){ window.addEventListener(ev, function once(){ if(v.paused) tryPlay(); window.removeEventListener(ev, once); }, {passive:true}); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) tryPlay(); });
+  v.addEventListener('canplay', function(){ if(v.paused) tryPlay(); });
   if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ if(e[0].isIntersecting) tryPlay(); else v.pause(); },{threshold:0.05}).observe(hero); } else tryPlay();
   new MutationObserver(function(){ if(calm()) v.pause(); else tryPlay(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   function setSound(onS){ v.muted=!onS; if(onS){ v.volume=0.8; tryPlay(); } sb.setAttribute('aria-pressed', String(onS)); sb.setAttribute('aria-label', onS?'Desligar o som do vídeo':'Ligar o som do vídeo'); sb.title=onS?'Desligar o som':'Ligar o som'; sb.querySelector('.film-ico-on').classList.toggle('hidden',!onS); sb.querySelector('.film-ico-off').classList.toggle('hidden',onS); }
