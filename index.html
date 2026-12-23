@@ -86,7 +86,8 @@
       mask-image: radial-gradient(ellipse at 38% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.72) 58%, rgba(0,0,0,0) 92%);
     }
     html.bpx-calm .cinema-camera { animation: none; transform: scale(1.02); }
-  </style>
+      #heroFullBtn[hidden]{display:none!important}
+</style>
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"AJR Engineering Solutions","url":"https://alvesjunior13-droid.github.io/ajr-engineering/","image":"https://alvesjunior13-droid.github.io/ajr-engineering/assets/og-terceira-ponte.jpg","telephone":"+55 27 99224-1000","taxID":"37.575.852/0001-17","address":{"@type":"PostalAddress","addressLocality":"Vitória","addressRegion":"ES","addressCountry":"BR"},"areaServed":"BR","founder":{"@type":"Person","name":"Gilson Alves Júnior","jobTitle":"Engenheiro Civil","identifier":"CREA-ES 057107/D"},"knowsAbout":["Fiscalização de obras","Boletim de medição","Lei 14.133/2021","Geotecnia","Drenagem urbana","Pavimentação","BDI Acórdão TCU 2622/2013"]}
@@ -165,6 +166,20 @@
           alt="Terceira Ponte iluminada à noite, vista da orla de Vitória, Espírito Santo"
           class="cinema-camera pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-78 brightness-[0.72] contrast-[1.18] saturate-[0.88]" />
       </picture>
+      <!-- Show de drones (Google Flow, cena "Show de drones AJR - v3"): corte de 30 s em loop, começa mudo -->
+      <video id="heroFilm" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000" style="object-position:47% 38%" muted loop playsinline preload="metadata" poster="assets/capa-drones-poster.jpg" aria-label="Show de drones sobre a Terceira Ponte formando a logo AJR">
+        <source src="assets/capa-drones-30s-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="assets/capa-drones-30s-1080.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute right-4 top-20 z-20 flex gap-2 sm:right-8 sm:top-24">
+        <button id="heroSoundBtn" type="button" aria-pressed="false" aria-label="Ligar o som do vídeo" title="Ligar o som" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/60 bg-obsidian/55 text-gold-400 backdrop-blur-md transition hover:border-gold-400">
+          <svg class="film-ico-off h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+          <svg class="film-ico-on hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+        <button id="heroFullBtn" type="button" hidden aria-label="Ver o filme completo do show de drones" title="Ver o filme completo" class="inline-flex h-11 items-center justify-center gap-1.5 rounded-full [&[hidden]]:hidden border border-gold-400/60 bg-obsidian/55 px-3 text-xs font-semibold text-gold-400 backdrop-blur-md transition hover:border-gold-400">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="hidden sm:inline">Filme completo</span>
+        </button>
+      </div>
       <!-- Realistic Night Filming Light Layer (subtle cable shimmer & flowing traffic light trails) -->
       <canvas id="bridgeLightCanvas" class="cinema-camera pointer-events-none absolute inset-0 h-full w-full"></canvas>
 
@@ -726,7 +741,7 @@
         const w = rect.width;
         const h = rect.height;
         ctx.clearRect(0, 0, w, h);
-        if (document.documentElement.classList.contains('bpx-calm')) { if (heroVisible) rafId = requestAnimationFrame(drawFrame); return; }
+        if (document.documentElement.classList.contains('bpx-calm') || heroSec.classList.contains('film-on')) { if (heroVisible) rafId = requestAnimationFrame(drawFrame); return; }
 
         const sec = (now || performance.now()) * 0.001;
         ctx.save();
@@ -790,6 +805,8 @@
           ctx.shadowBlur = 0;
         }
         ctx.restore();
+        // Show de drones em canvas desligado: a capa agora usa o filme do show (Google Flow), ver heroFilm.
+        if (false) {
         // 2. Drones: percorrem tabuleiro e pilares como um fio de luz; sobem desenhando a espiral áurea
         //    (base da logo) e a espiral se curva no J e no A da logo AJR; depois descem de volta à ponte.
         const D = window.__ajrDrones || (window.__ajrDrones = {});
@@ -929,6 +946,7 @@
         ctx.restore();
         const wm = document.querySelector('.logo-bg-fade');
         if (wm) { const on = T > 12 && T < 52; if (wm.__on !== on) { wm.__on = on; wm.style.transition = 'opacity 1.2s ease'; wm.style.opacity = on ? '0.08' : ''; } }
+        }
         ctx.restore();
 
         if (heroVisible) {
@@ -1353,6 +1371,39 @@ html[data-bpx="private"] .pill,html[data-bpx="private"] .chip,html[data-bpx="app
    setTimeout(function(){var on=[].filter.call(document.querySelectorAll('#tab-calcs button'),function(b){return /^[ETDPC]\d\s*·/.test((b.textContent||'').trim())});if(on[0])calcAnim(on[0].textContent.trim())},300)}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<div id="filmModal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/90 p-3" role="dialog" aria-modal="true" aria-label="Filme completo do show de drones">
+  <div class="w-full max-w-5xl">
+    <div class="mb-2 flex items-center justify-between gap-2">
+      <p class="text-sm font-semibold text-gold-400">Show de drones AJR · Terceira Ponte, Vitória</p>
+      <button id="filmClose" type="button" class="inline-flex min-h-[44px] items-center rounded-lg border border-gold-400/70 px-4 text-sm font-semibold text-gold-400">Voltar</button>
+    </div>
+    <video id="filmFull" class="w-full rounded-lg bg-black" controls playsinline preload="none" poster="assets/capa-drones-poster.jpg">
+      <source src="assets/show-drones-ajr-completo-720.mp4" type="video/mp4" />
+    </video>
+    <p class="mt-2 text-[11px] text-white/50">Vídeo gerado no Google Flow sobre foto da Terceira Ponte. Trilha: "Tech Corporate", MiroMaxMusic (Pixabay Content License).</p>
+  </div>
+</div>
+<script>
+(function(){
+  var hero=document.getElementById('inicio'), v=document.getElementById('heroFilm'), sb=document.getElementById('heroSoundBtn'), fb=document.getElementById('heroFullBtn');
+  var m=document.getElementById('filmModal'), fv=document.getElementById('filmFull'), fc=document.getElementById('filmClose');
+  if(!v||!hero) return;
+  var calm=function(){return document.documentElement.classList.contains('bpx-calm');};
+  function on(){ hero.classList.add('film-on'); v.style.opacity='1'; }
+  v.addEventListener('playing', on);
+  v.addEventListener('error', function(){ hero.classList.remove('film-on'); v.style.opacity='0'; }, true);
+  function tryPlay(){ if(calm()){ v.pause(); return; } var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ if(e[0].isIntersecting) tryPlay(); else v.pause(); },{threshold:0.05}).observe(hero); } else tryPlay();
+  new MutationObserver(function(){ if(calm()) v.pause(); else tryPlay(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  function setSound(onS){ v.muted=!onS; if(onS){ v.volume=0.8; tryPlay(); } sb.setAttribute('aria-pressed', String(onS)); sb.setAttribute('aria-label', onS?'Desligar o som do vídeo':'Ligar o som do vídeo'); sb.title=onS?'Desligar o som':'Ligar o som'; sb.querySelector('.film-ico-on').classList.toggle('hidden',!onS); sb.querySelector('.film-ico-off').classList.toggle('hidden',onS); }
+  sb.addEventListener('click', function(){ setSound(v.muted); });
+  function openFull(){ v.pause(); m.classList.remove('hidden'); m.classList.add('flex'); fv.currentTime=0; var p=fv.play(); if(p&&p.catch) p.catch(function(){}); }
+  function closeFull(){ fv.pause(); m.classList.add('hidden'); m.classList.remove('flex'); tryPlay(); }
+  fb.addEventListener('click', openFull); fc.addEventListener('click', closeFull);
+  m.addEventListener('click', function(e){ if(e.target===m) closeFull(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !m.classList.contains('hidden')) closeFull(); });
 })();
 </script>
 </body>
