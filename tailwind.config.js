@@ -3,7 +3,10 @@ module.exports = {
   content: ['./index.html'],
   theme: {
     extend: {
-      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif']
+      },
       colors: {
         obsidian: '#060B14',
         navy: '#0B1424',
